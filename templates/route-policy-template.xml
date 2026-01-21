@@ -1,0 +1,21 @@
+<config-template xmlns="http://tail-f.com/ns/config/1.0">
+  <devices xmlns="http://tail-f.com/ns/ncs">
+    <device>
+      <name>{/device}</name>
+      <config>
+        <extcommunity-set xmlns="http://tail-f.com/ned/cisco-ios-xr">
+          <opaque>
+            <name>RED</name>
+            <set>
+              <value>10</value>
+            </set>
+          </opaque>
+        </extcommunity-set>
+        <route-policy xmlns="http://tail-f.com/ned/cisco-ios-xr">
+          <name>SET_COLOR</name>
+          <value>if destionation in ({/addr}/32) then set extcommunity color RED endif</value>
+        </route-policy
+      </config>
+    </device>
+  </devices>
+</config-template>
